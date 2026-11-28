@@ -1,0 +1,108 @@
+{
+  "generated_at_utc": "2026-11-28T05:18:30.051551+00:00",
+  "Volume": {
+    "raw_rows": 500000,
+    "clean_rows": 470602,
+    "csv_bytes": 106685916,
+    "parquet_bytes": 34563165,
+    "storage_saving_percent": 67.6,
+    "partitions": 9,
+    "parquet_files": 72
+  },
+  "Velocity": {
+    "ingest_seconds": 8.62,
+    "transform_seconds": 12.45,
+    "parquet_write_seconds": 7.55,
+    "query_seconds": {
+      "Q1": 1.259,
+      "Q2": 0.988,
+      "Q3": 1.305,
+      "Q4": 0.54,
+      "Q5": 0.783
+    },
+    "total_pipeline_seconds": 60.76,
+    "throughput_rows_per_second": 8229.1,
+    "note": "Athena execution time and Data scanned must be captured from the AWS console."
+  },
+  "Variety": {
+    "schemas": {
+      "raw_columns": 14,
+      "clean_columns": 16
+    },
+    "date_formats_detected": {
+      "DD.MM.YYYY (DE)": 104877,
+      "DD/MM or MM/DD (ID, FR, US)": 297336,
+      "YYYY/MM/DD (JP)": 94398,
+      "invalid/other": 1729,
+      "YYYY-MM-DD": 1660
+    },
+    "date_formats_supported": [
+      "dd/MM/yyyy",
+      "MM/dd/yyyy",
+      "dd.MM.yyyy",
+      "yyyy/MM/dd",
+      "yyyy-MM-dd"
+    ],
+    "json_fields_extracted": [
+      "symptom",
+      "duration_days",
+      "reported_by"
+    ],
+    "standardized_fields": [
+      "adverse_event_severity",
+      "sex",
+      "age_group"
+    ]
+  },
+  "Veracity": {
+    "anomalies_detected": {
+      "invalid_age": 14993,
+      "invalid_date": 10014,
+      "duplicate_keys": 4936,
+      "empty_lab_result": 3500,
+      "empty_severity": 3500,
+      "empty_sex": 3000,
+      "nonstandard_severity": 14909,
+      "json_parse_failed": 0,
+      "privacy_hash_mismatch": 0
+    },
+    "rows_passed_percent": 94.12,
+    "quality_score_percent": 94.01
+  },
+  "Value": {
+    "queries_executed": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ],
+    "vaccine_efficacy_percent": {
+      "VAX-A": 67.59,
+      "VAX-B": 50.6
+    },
+    "top_three_hospitals_severe_ratio": [
+      {
+        "hospital_id": "H07",
+        "country": "Japan",
+        "n": 42059,
+        "severe_events": 1143,
+        "severe_ratio": 0.02717610975058846
+      },
+      {
+        "hospital_id": "H02",
+        "country": "Indonesia",
+        "n": 51917,
+        "severe_events": 1375,
+        "severe_ratio": 0.026484581158387425
+      },
+      {
+        "hospital_id": "H09",
+        "country": "US",
+        "n": 56272,
+        "severe_events": 1484,
+        "severe_ratio": 0.026371907876030706
+      }
+    ]
+  }
+}

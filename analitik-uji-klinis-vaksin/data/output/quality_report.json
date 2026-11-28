@@ -1,0 +1,28 @@
+{
+  "generated_at_utc": "2026-11-28T05:18:19.876838+00:00",
+  "raw_rows": 500000,
+  "detected": {
+    "invalid_age": 14993,
+    "invalid_date": 10014,
+    "duplicate_keys": 4936,
+    "empty_lab_result": 3500,
+    "empty_severity": 3500,
+    "empty_sex": 3000,
+    "nonstandard_severity": 14909,
+    "json_parse_failed": 0,
+    "privacy_hash_mismatch": 0
+  },
+  "actions": {
+    "invalid_age_dropped": 14993,
+    "invalid_date_dropped": 10014,
+    "duplicates_removed": 4936,
+    "lab_result_imputed_with_mean": 3500,
+    "empty_severity_set_to_none": 3500,
+    "empty_sex_set_to_unknown": 3000,
+    "severity_standardized": 14909,
+    "pii_column_removed": "patient_id_raw"
+  },
+  "clean_rows": 470602,
+  "pass_rate_percent": 94.12,
+  "quality_score_percent": 94.01
+}

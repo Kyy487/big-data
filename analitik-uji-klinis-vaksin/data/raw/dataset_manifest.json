@@ -1,0 +1,54 @@
+{
+  "seed": 42,
+  "rows": 500000,
+  "salt_scope": "synthetic data only; do not reuse for patient data",
+  "hospital_country_map": {
+    "H01": "Indonesia",
+    "H02": "Indonesia",
+    "H03": "Germany",
+    "H04": "Germany",
+    "H05": "France",
+    "H06": "Japan",
+    "H07": "Japan",
+    "H08": "US",
+    "H09": "US"
+  },
+  "date_formats": {
+    "Indonesia": "%d/%m/%Y",
+    "Germany": "%d.%m.%Y",
+    "France": "%d/%m/%Y",
+    "Japan": "%Y/%m/%d",
+    "US": "%m/%d/%Y"
+  },
+  "anomalies": {
+    "rows": 500000,
+    "hospitals": 9,
+    "countries": 5,
+    "invalid_age_rows": 14993,
+    "invalid_date_rows": 10014,
+    "duplicate_key_rows": 4936,
+    "empty_lab_result": 3500,
+    "empty_severity": 3500,
+    "empty_sex": 3000,
+    "nonstandard_severity": 14909,
+    "sha256": "b66ef30f044388759a91682cd7dbd9b17e840437dd3ee2e5382137313e332ae4",
+    "csv_bytes": 106685916,
+    "generation_seconds": 11.74
+  },
+  "columns": [
+    "patient_id_raw",
+    "patient_pseudo_id",
+    "hospital_id",
+    "country",
+    "age",
+    "sex",
+    "vaccine_type",
+    "dose_number",
+    "trial_arm",
+    "vaccination_date",
+    "infected_post_vax",
+    "adverse_event_severity",
+    "lab_result",
+    "clinical_notes"
+  ]
+}

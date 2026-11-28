@@ -1,0 +1,13 @@
+{
+  "ingest_seconds": 8.62,
+  "transform_seconds": 12.45,
+  "write_seconds": 7.55,
+  "query_seconds": {
+    "Q1": 1.259,
+    "Q2": 0.988,
+    "Q3": 1.305,
+    "Q4": 0.54,
+    "Q5": 0.783
+  },
+  "total_seconds": 60.76
+}

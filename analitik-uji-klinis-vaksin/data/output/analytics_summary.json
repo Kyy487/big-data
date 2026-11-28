@@ -1,0 +1,46 @@
+{
+  "vaccine_efficacy": {
+    "VAX-A": {
+      "risk_vaccine": 0.040031,
+      "risk_placebo": 0.123512,
+      "relative_risk": 0.324107,
+      "ve_percent": 67.59,
+      "ci95_low_percent": 66.67,
+      "ci95_high_percent": 68.48,
+      "method": "Wald CI on log relative risk; synthetic data, not clinical evidence"
+    },
+    "VAX-B": {
+      "risk_vaccine": 0.061017,
+      "risk_placebo": 0.123512,
+      "relative_risk": 0.494018,
+      "ve_percent": 50.6,
+      "ci95_low_percent": 49.37,
+      "ci95_high_percent": 51.8,
+      "method": "Wald CI on log relative risk; synthetic data, not clinical evidence"
+    }
+  },
+  "top_three_hospitals_severe_ratio": [
+    {
+      "hospital_id": "H07",
+      "country": "Japan",
+      "n": 42059,
+      "severe_events": 1143,
+      "severe_ratio": 0.02717610975058846
+    },
+    {
+      "hospital_id": "H02",
+      "country": "Indonesia",
+      "n": 51917,
+      "severe_events": 1375,
+      "severe_ratio": 0.026484581158387425
+    },
+    {
+      "hospital_id": "H09",
+      "country": "US",
+      "n": 56272,
+      "severe_events": 1484,
+      "severe_ratio": 0.026371907876030706
+    }
+  ],
+  "note": "Data are synthetic; results demonstrate the pipeline only, not clinical effectiveness."
+}
