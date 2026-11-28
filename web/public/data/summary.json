@@ -1,0 +1,407 @@
+{
+  "generatedAtUtc": "2026-11-28T05:18:30.051551+00:00",
+  "disclaimer": "Data bersifat sintetis. Angka di sini menunjukkan pipeline berjalan, bukan kesimpulan klinis.",
+  "contract": {
+    "version": 1,
+    "description": "Curated, PII-free web extract from the synthetic vaccine trial dataset.",
+    "facets": [
+      "country",
+      "hospitalId",
+      "vaccineType",
+      "sex",
+      "ageGroup",
+      "severity"
+    ],
+    "pageSize": 10,
+    "maxRecords": 5000,
+    "sampleSeed": 42,
+    "sampledRecords": 5000,
+    "outputFields": [
+      "country",
+      "hospitalId",
+      "vaccinationDate",
+      "ageGroup",
+      "sex",
+      "vaccineType",
+      "doseNumber",
+      "infected",
+      "severity",
+      "symptom",
+      "durationDays"
+    ],
+    "excludedColumns": [
+      "patient_id_raw",
+      "patient_pseudo_id",
+      "lab_result"
+    ],
+    "recordsAvailable": true
+  },
+  "volume": {
+    "raw_rows": 500000,
+    "clean_rows": 470602,
+    "csv_bytes": 106685916,
+    "parquet_bytes": 34563165,
+    "storage_saving_percent": 67.6,
+    "partitions": 9,
+    "parquet_files": 72
+  },
+  "velocity": {
+    "ingest_seconds": 8.62,
+    "transform_seconds": 12.45,
+    "parquet_write_seconds": 7.55,
+    "query_seconds": {
+      "Q1": 1.259,
+      "Q2": 0.988,
+      "Q3": 1.305,
+      "Q4": 0.54,
+      "Q5": 0.783
+    },
+    "total_pipeline_seconds": 60.76,
+    "throughput_rows_per_second": 8229.1,
+    "note": "Athena execution time and Data scanned must be captured from the AWS console."
+  },
+  "variety": {
+    "schemas": {
+      "raw_columns": 14,
+      "clean_columns": 16
+    },
+    "date_formats_detected": {
+      "DD.MM.YYYY (DE)": 104877,
+      "DD/MM or MM/DD (ID, FR, US)": 297336,
+      "YYYY/MM/DD (JP)": 94398,
+      "invalid/other": 1729,
+      "YYYY-MM-DD": 1660
+    },
+    "date_formats_supported": [
+      "dd/MM/yyyy",
+      "MM/dd/yyyy",
+      "dd.MM.yyyy",
+      "yyyy/MM/dd",
+      "yyyy-MM-dd"
+    ],
+    "json_fields_extracted": [
+      "symptom",
+      "duration_days",
+      "reported_by"
+    ],
+    "standardized_fields": [
+      "adverse_event_severity",
+      "sex",
+      "age_group"
+    ]
+  },
+  "veracity": {
+    "anomalies_detected": {
+      "invalid_age": 14993,
+      "invalid_date": 10014,
+      "duplicate_keys": 4936,
+      "empty_lab_result": 3500,
+      "empty_severity": 3500,
+      "empty_sex": 3000,
+      "nonstandard_severity": 14909,
+      "json_parse_failed": 0,
+      "privacy_hash_mismatch": 0
+    },
+    "rows_passed_percent": 94.12,
+    "quality_score_percent": 94.01
+  },
+  "value": {
+    "queries_executed": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ],
+    "vaccine_efficacy_percent": {
+      "VAX-A": 67.59,
+      "VAX-B": 50.6
+    },
+    "top_three_hospitals_severe_ratio": [
+      {
+        "hospital_id": "H07",
+        "country": "Japan",
+        "n": 42059,
+        "severe_events": 1143,
+        "severe_ratio": 0.02717610975058846
+      },
+      {
+        "hospital_id": "H02",
+        "country": "Indonesia",
+        "n": 51917,
+        "severe_events": 1375,
+        "severe_ratio": 0.026484581158387425
+      },
+      {
+        "hospital_id": "H09",
+        "country": "US",
+        "n": 56272,
+        "severe_events": 1484,
+        "severe_ratio": 0.026371907876030706
+      }
+    ]
+  },
+  "vaccineEfficacy": [
+    {
+      "arm": "VAX-A",
+      "risk_vaccine": 0.040031,
+      "risk_placebo": 0.123512,
+      "relative_risk": 0.324107,
+      "ve_percent": 67.59,
+      "ci95_low_percent": 66.67,
+      "ci95_high_percent": 68.48,
+      "method": "Wald CI on log relative risk; synthetic data, not clinical evidence"
+    },
+    {
+      "arm": "VAX-B",
+      "risk_vaccine": 0.061017,
+      "risk_placebo": 0.123512,
+      "relative_risk": 0.494018,
+      "ve_percent": 50.6,
+      "ci95_low_percent": 49.37,
+      "ci95_high_percent": 51.8,
+      "method": "Wald CI on log relative risk; synthetic data, not clinical evidence"
+    }
+  ],
+  "hospitals": [
+    {
+      "hospital_id": "H07",
+      "country": "Japan",
+      "n": 42059,
+      "severe_events": 1143,
+      "severe_ratio": 0.02717610975058846
+    },
+    {
+      "hospital_id": "H02",
+      "country": "Indonesia",
+      "n": 51917,
+      "severe_events": 1375,
+      "severe_ratio": 0.026484581158387425
+    },
+    {
+      "hospital_id": "H09",
+      "country": "US",
+      "n": 56272,
+      "severe_events": 1484,
+      "severe_ratio": 0.026371907876030706
+    }
+  ],
+  "quality": {
+    "generated_at_utc": "2026-11-28T05:18:19.876838+00:00",
+    "raw_rows": 500000,
+    "detected": {
+      "invalid_age": 14993,
+      "invalid_date": 10014,
+      "duplicate_keys": 4936,
+      "empty_lab_result": 3500,
+      "empty_severity": 3500,
+      "empty_sex": 3000,
+      "nonstandard_severity": 14909,
+      "json_parse_failed": 0,
+      "privacy_hash_mismatch": 0
+    },
+    "actions": {
+      "invalid_age_dropped": 14993,
+      "invalid_date_dropped": 10014,
+      "duplicates_removed": 4936,
+      "lab_result_imputed_with_mean": 3500,
+      "empty_severity_set_to_none": 3500,
+      "empty_sex_set_to_unknown": 3000,
+      "severity_standardized": 14909,
+      "pii_column_removed": "patient_id_raw"
+    },
+    "clean_rows": 470602,
+    "pass_rate_percent": 94.12,
+    "quality_score_percent": 94.01
+  },
+  "queries": {
+    "Q1": [
+      {
+        "country": "France",
+        "hospital_id": "H05",
+        "patient_count": "61210"
+      },
+      {
+        "country": "Germany",
+        "hospital_id": "H03",
+        "patient_count": "51754"
+      },
+      {
+        "country": "Germany",
+        "hospital_id": "H04",
+        "patient_count": "47266"
+      },
+      {
+        "country": "Indonesia",
+        "hospital_id": "H01",
+        "patient_count": "56734"
+      },
+      {
+        "country": "Indonesia",
+        "hospital_id": "H02",
+        "patient_count": "51917"
+      },
+      {
+        "country": "Japan",
+        "hospital_id": "H06",
+        "patient_count": "46955"
+      },
+      {
+        "country": "Japan",
+        "hospital_id": "H07",
+        "patient_count": "42059"
+      },
+      {
+        "country": "US",
+        "hospital_id": "H08",
+        "patient_count": "56435"
+      },
+      {
+        "country": "US",
+        "hospital_id": "H09",
+        "patient_count": "56272"
+      }
+    ],
+    "Q2": [
+      {
+        "vaccine_type": "Placebo",
+        "n": "93861",
+        "infections": "11593.0",
+        "risk": "0.12351242795197154"
+      },
+      {
+        "vaccine_type": "VAX-A",
+        "n": "188303",
+        "infections": "7538.0",
+        "risk": "0.04003122626830162"
+      },
+      {
+        "vaccine_type": "VAX-B",
+        "n": "188438",
+        "infections": "11498.0",
+        "risk": "0.061017416869208974"
+      }
+    ],
+    "Q3": [
+      {
+        "vaccine_type": "Placebo",
+        "age_group": "18-29",
+        "n": "17995",
+        "severe_events": "405",
+        "severe_ratio": "0.0225062517365935"
+      },
+      {
+        "vaccine_type": "Placebo",
+        "age_group": "30-44",
+        "n": "22260",
+        "severe_events": "510",
+        "severe_ratio": "0.022911051212938006"
+      },
+      {
+        "vaccine_type": "Placebo",
+        "age_group": "45-59",
+        "n": "22410",
+        "severe_events": "506",
+        "severe_ratio": "0.02257920571173583"
+      },
+      {
+        "vaccine_type": "Placebo",
+        "age_group": "60+",
+        "n": "31196",
+        "severe_events": "711",
+        "severe_ratio": "0.0227913835107065"
+      },
+      {
+        "vaccine_type": "VAX-A",
+        "age_group": "18-29",
+        "n": "36189",
+        "severe_events": "1051",
+        "severe_ratio": "0.029041974080521706"
+      },
+      {
+        "vaccine_type": "VAX-A",
+        "age_group": "30-44",
+        "n": "44441",
+        "severe_events": "1208",
+        "severe_ratio": "0.02718210661326253"
+      },
+      {
+        "vaccine_type": "VAX-A",
+        "age_group": "45-59",
+        "n": "45100",
+        "severe_events": "1196",
+        "severe_ratio": "0.026518847006651886"
+      },
+      {
+        "vaccine_type": "VAX-A",
+        "age_group": "60+",
+        "n": "62573",
+        "severe_events": "1680",
+        "severe_ratio": "0.026848640787560128"
+      },
+      {
+        "vaccine_type": "VAX-B",
+        "age_group": "18-29",
+        "n": "35790",
+        "severe_events": "934",
+        "severe_ratio": "0.026096675048896338"
+      },
+      {
+        "vaccine_type": "VAX-B",
+        "age_group": "30-44",
+        "n": "44883",
+        "severe_events": "1200",
+        "severe_ratio": "0.02673618073658178"
+      },
+      {
+        "vaccine_type": "VAX-B",
+        "age_group": "45-59",
+        "n": "45268",
+        "severe_events": "1244",
+        "severe_ratio": "0.027480781125740036"
+      },
+      {
+        "vaccine_type": "VAX-B",
+        "age_group": "60+",
+        "n": "62497",
+        "severe_events": "1666",
+        "severe_ratio": "0.02665727954941837"
+      }
+    ],
+    "Q4": [
+      {
+        "trial_arm": "placebo",
+        "n": "93861",
+        "avg_lab_result": "20.12105165115624"
+      },
+      {
+        "trial_arm": "vaccine",
+        "n": "376741",
+        "avg_lab_result": "44.982376990415396"
+      }
+    ],
+    "Q5": [
+      {
+        "hospital_id": "H07",
+        "country": "Japan",
+        "n": "42059",
+        "severe_events": "1143",
+        "severe_ratio": "0.02717610975058846"
+      },
+      {
+        "hospital_id": "H02",
+        "country": "Indonesia",
+        "n": "51917",
+        "severe_events": "1375",
+        "severe_ratio": "0.026484581158387425"
+      },
+      {
+        "hospital_id": "H09",
+        "country": "US",
+        "n": "56272",
+        "severe_events": "1484",
+        "severe_ratio": "0.026371907876030706"
+      }
+    ]
+  }
+}

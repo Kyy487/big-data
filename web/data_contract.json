@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "description": "Curated, PII-free web extract from the synthetic vaccine trial dataset.",
+  "source": "../analitik-uji-klinis-vaksin/data/raw/vaccine_trials_seed42.csv",
+  "maxRecords": 5000,
+  "sampleSeed": 42,
+  "excludedColumns": [
+    "patient_id_raw",
+    "patient_pseudo_id",
+    "lab_result"
+  ],
+  "allowedColumns": [
+    "hospital_id",
+    "country",
+    "age",
+    "sex",
+    "vaccine_type",
+    "dose_number",
+    "vaccination_date",
+    "infected_post_vax",
+    "adverse_event_severity",
+    "clinical_notes"
+  ],
+  "outputFields": [
+    "country",
+    "hospitalId",
+    "vaccinationDate",
+    "ageGroup",
+    "sex",
+    "vaccineType",
+    "doseNumber",
+    "infected",
+    "severity",
+    "symptom",
+    "durationDays"
+  ],
+  "facets": [
+    "country",
+    "hospitalId",
+    "vaccineType",
+    "sex",
+    "ageGroup",
+    "severity"
+  ],
+  "pageSize": 10
+}

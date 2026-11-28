@@ -61,6 +61,36 @@ $env:PYSPARK_SUBMIT_ARGS = "--conf spark.driver.extraJavaOptions=-Djava.library.
 
 Output laporan ada di `analitik-uji-klinis-vaksin/data/output/`: `metrics_5v.json`, `quality_report.json`, `analytics_summary.json`, `run_timings.json`, `executed_queries.sql`, dan `query_results/Q1` sampai `Q5`.
 
+## Dashboard React (phase 1: data statis)
+
+`web/` berisi Vite + React yang membaca `public/data/summary.json` (agregat 5V) dan `public/data/records.json` (sampel baris terkurasi). Keduanya dibuat oleh `web/export_summary.py`, jadi tidak perlu kredensial AWS untuk menjalankan website.
+
+`web/data_contract.json` menjadi kontrak data: allowlist kolom, pengecualian `patient_id_raw`/`patient_pseudo_id`/`lab_result`, batas `maxRecords`, seed sampling, normalisasi tanggal/usia/severity, dan daftar facet. Ubah file ini jika ingin menambah/mengurangi data yang diambil untuk web. Tampilan mengikuti `C:\big-data\DESIGN.md` (light dashboard, palet sky, tipografi Georgia, token spacing/radius/motion) dengan app shell: sidebar empat area (Ikhtisar, Jelajahi data, Bacaan visual, Rincian), topbar berisi pencarian dan identitas ringkas, KPI card, chart panel, serta tabel. Judul halaman, meta, dan seluruh microcopy ditulis dalam bahasa Indonesia yang natural. Dashboard menyediakan filter negara, rumah sakit, vaksin, jenis kelamin, kelompok usia, tingkat gejala, pencarian teks, KPI yang ikut terfilter, tabel berpagina, serta grafik donut, batang, dan garis (Recharts, dimuat terpisah agar bundle awal ringan).
+
+```powershell
+cd web
+python export_summary.py
+npm install
+npm run dev
+```
+
+Untuk produksi:
+
+```powershell
+python export_summary.py
+npm run build
+```
+
+Hasil ada di `web/dist/`. Deploy ke S3 + CloudFront:
+
+1. Buat bucket terpisah untuk website, misalnya `vaccine-trial-web-<nama>` (jangan pakai bucket data `vaccine-trial-analytics`).
+2. `aws s3 sync dist s3://vaccine-trial-web-<nama> --delete`.
+3. Buat CloudFront distribution dengan origin bucket tersebut, redirect HTTP→HTTPS, dan custom error response `403/404 → /index.html` agar routing React tetap bekerja.
+4. Setelah deploy: `aws cloudfront create-invalidation --distribution-id <DISTRIBUTION_ID> --paths "/*"`.
+5. Gunakan OAC jika bucket tetap Block Public Access; jika memakai S3 website endpoint, siapkan bucket policy public-read hanya untuk bucket website.
+
+Phase 2 (live dari Athena): tambahkan Lambda + API Gateway `GET /api/summary` yang menjalankan kueri Athena memakai IAM role, lalu frontend mengambil API tersebut dengan fallback ke `summary.json`. Kredensial tidak pernah disimpan di browser.
+
 ## Cara menjalankan di AWS
 
 Siapkan variabel lingkungan `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, dan `AWS_SESSION_TOKEN` (jika memakai STS). Jangan menulis kredensial ke dalam kode atau notebook.
