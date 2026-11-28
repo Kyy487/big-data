@@ -43,6 +43,15 @@ python analitik-uji-klinis-vaksin/src/generate_dataset.py
 python analitik-uji-klinis-vaksin/src/pyspark_pipeline.py
 ```
 
+Untuk laptop 4 GB atau ingin lebih ringan, turunkan baris dan batasi core Spark:
+
+```powershell
+python analitik-uji-klinis-vaksin/src/generate_dataset.py --rows 200000 --output-dir "C:\temp\raw"
+python analitik-uji-klinis-vaksin/src/pyspark_pipeline.py --input "C:\temp\raw\vaccine_trials_seed42.csv" --output "C:\temp\output" --reports-dir "C:\temp\output" --master local[2] --shuffle-partitions 4
+```
+
+Tanpa flag, keduanya tetap memakai 500.000 baris dan 8 partisi shuffle seperti angka di atas. `--output-dir` mencegah CSV uji coba menimpa data yang sudah di-commit.
+
 Di Windows, Spark butuh `winutils.exe` dan `hadoop.dll` (mis. dari build Hadoop 3.3.x) di `<HADOOP_HOME>\bin`:
 
 ```powershell

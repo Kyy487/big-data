@@ -27,12 +27,14 @@ def write_json(path, payload):
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def build_spark(input_path, output_path):
+def build_spark(input_path, output_path, master=None, shuffle_partitions=8):
     builder = (
         SparkSession.builder.appName("Vaccine-Trial-5V-Analytics")
         .config("spark.sql.session.timeZone", "UTC")
-        .config("spark.sql.shuffle.partitions", "8")
+        .config("spark.sql.shuffle.partitions", str(shuffle_partitions))
     )
+    if master:
+        builder = builder.master(master)
     if str(input_path).startswith("s3://") or str(output_path).startswith("s3://"):
         builder = builder.config("spark.jars.packages", "org.apache.hadoop:hadoop-aws:3.5.0")
         builder = builder.config("spark.hadoop.fs.s3a.impl", "org.apache.hadoop.fs.s3a.S3AFileSystem")
@@ -92,7 +94,12 @@ def ve_from_risk(risk_v, n_v, risk_p, n_p):
 def run(args):
     started = time.time()
     reports_dir = Path(args.reports_dir)
-    spark = build_spark(args.input, args.output)
+    spark = build_spark(
+        args.input,
+        args.output,
+        master=args.master,
+        shuffle_partitions=args.shuffle_partitions,
+    )
 
     try:
         t0 = time.time()
@@ -356,4 +363,6 @@ if __name__ == "__main__":
     parser.add_argument("--input", default=str(BASE_DIR / "data" / "raw" / "vaccine_trials_seed42.csv"))
     parser.add_argument("--output", default=str(BASE_DIR / "data" / "output"))
     parser.add_argument("--reports-dir", default=str(BASE_DIR / "data" / "output"))
+    parser.add_argument("--master", default=None, help="Contoh: local[2] untuk laptop 4 GB")
+    parser.add_argument("--shuffle-partitions", type=int, default=8)
     run(parser.parse_args())

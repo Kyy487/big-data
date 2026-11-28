@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import json
 import time
@@ -7,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 SEED = 42
-N_ROWS = 500_000
+DEFAULT_ROWS = 500_000
 SALT = "vaccine-trial-2026"
 BASE_DIR = Path(__file__).resolve().parents[1]
 RAW_DIR = BASE_DIR / "data" / "raw"
@@ -44,11 +45,13 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
-def generate():
+def generate(rows=DEFAULT_ROWS, raw_dir=None):
+    n = rows
+    raw_dir = Path(raw_dir) if raw_dir else RAW_DIR
     rng = np.random.default_rng(SEED)
     started = time.time()
 
-    hospital_idx = rng.choice(len(HOSPITAL_IDS), size=N_ROWS, p=HOSPITAL_WEIGHTS)
+    hospital_idx = rng.choice(len(HOSPITAL_IDS), size=n, p=HOSPITAL_WEIGHTS)
     hospital_id = HOSPITAL_IDS[hospital_idx]
     country = COUNTRIES[hospital_idx]
 
@@ -57,8 +60,8 @@ def generate():
         hashlib.sha256((SALT + value).encode("utf-8")).hexdigest() for value in patient_id_raw
     ])
 
-    age = rng.integers(18, 81, size=N_ROWS)
-    invalid_age_idx = rng.choice(N_ROWS, size=int(N_ROWS * 0.03), replace=False)
+    age = rng.integers(18, 81, size=n)
+    invalid_age_idx = rng.choice(n, size=int(n * 0.03), replace=False)
     sign = rng.random(len(invalid_age_idx)) < 0.5
     age[invalid_age_idx] = np.where(
         sign,
@@ -66,12 +69,12 @@ def generate():
         121 + rng.integers(0, 20, size=len(invalid_age_idx)),
     )
 
-    sex = rng.choice(np.array(["M", "F"]), size=N_ROWS)
+    sex = rng.choice(np.array(["M", "F"]), size=n)
     vaccine_type = rng.choice(
-        np.array(["VAX-A", "VAX-B", "Placebo"]), size=N_ROWS, p=[0.4, 0.4, 0.2]
+        np.array(["VAX-A", "VAX-B", "Placebo"]), size=n, p=[0.4, 0.4, 0.2]
     )
     trial_arm = np.where(vaccine_type == "Placebo", "placebo", "vaccine")
-    dose_number = rng.choice(np.array([1, 2]), size=N_ROWS, p=[0.6, 0.4])
+    dose_number = rng.choice(np.array([1, 2]), size=n, p=[0.6, 0.4])
 
     base_risk = np.select(
         [vaccine_type == "Placebo", vaccine_type == "VAX-A", vaccine_type == "VAX-B"],
@@ -80,31 +83,31 @@ def generate():
     )
     age_factor = np.clip(1 + (np.clip(age, 18, 80) - 40) / 400, 0.85, 1.25)
     risk = np.clip(base_risk * age_factor, 0.001, 0.5)
-    infected_post_vax = (rng.random(N_ROWS) < risk).astype(int)
+    infected_post_vax = (rng.random(n) < risk).astype(int)
 
-    severity = np.empty(N_ROWS, dtype=object)
+    severity = np.empty(n, dtype=object)
     for arm, probabilities in (("vaccine", SEVERITY_VACCINE), ("placebo", SEVERITY_PLACEBO)):
         idx = np.flatnonzero(trial_arm == arm)
         severity[idx] = rng.choice(SEVERITY_LEVELS, size=len(idx), p=probabilities)
 
     lab_result = np.where(
-        trial_arm == "vaccine", rng.normal(45, 8, N_ROWS), rng.normal(20, 7, N_ROWS)
+        trial_arm == "vaccine", rng.normal(45, 8, n), rng.normal(20, 7, n)
     )
 
     base_dates = pd.Timestamp("2024-01-01") + pd.to_timedelta(
-        rng.integers(0, 366, size=N_ROWS), unit="D"
+        rng.integers(0, 366, size=n), unit="D"
     )
-    vaccination_date = np.empty(N_ROWS, dtype=object)
+    vaccination_date = np.empty(n, dtype=object)
     for value, fmt in DATE_FORMATS.items():
         idx = np.flatnonzero(country == value)
         vaccination_date[idx] = base_dates[idx].strftime(fmt)
-    invalid_date_idx = rng.choice(N_ROWS, size=int(N_ROWS * 0.02), replace=False)
+    invalid_date_idx = rng.choice(n, size=int(n * 0.02), replace=False)
     vaccination_date[invalid_date_idx] = rng.choice(
         INVALID_DATES, size=len(invalid_date_idx)
     )
 
-    symptom = rng.choice(SYMPTOMS, size=N_ROWS, p=SYMPTOM_PROBS)
-    duration_days = rng.integers(0, 8, size=N_ROWS)
+    symptom = rng.choice(SYMPTOMS, size=n, p=SYMPTOM_PROBS)
+    duration_days = rng.integers(0, 8, size=n)
     clinical_notes = np.array([
         f'{{"symptom":"{s}","duration_days":{d},"reported_by":"{h}"}}'
         for s, d, h in zip(symptom, duration_days, hospital_id)
@@ -127,8 +130,8 @@ def generate():
         "clinical_notes": clinical_notes,
     }
 
-    duplicate_target = rng.choice(N_ROWS, size=int(N_ROWS * 0.01), replace=False)
-    duplicate_source = rng.choice(N_ROWS, size=len(duplicate_target), replace=True)
+    duplicate_target = rng.choice(n, size=int(n * 0.01), replace=False)
+    duplicate_source = rng.choice(n, size=len(duplicate_target), replace=True)
     for values in data.values():
         values[duplicate_target] = values[duplicate_source]
 
@@ -137,17 +140,17 @@ def generate():
         ("adverse_event_severity", 0.007),
         ("sex", 0.006),
     ):
-        idx = rng.choice(N_ROWS, size=int(N_ROWS * fraction), replace=False)
+        idx = rng.choice(n, size=int(n * fraction), replace=False)
         data[column][idx] = ""
 
-    casing_idx = rng.choice(N_ROWS, size=int(N_ROWS * 0.03), replace=False)
+    casing_idx = rng.choice(n, size=int(n * 0.03), replace=False)
     casing_values = rng.choice(SEVERITY_VARIANTS, size=len(casing_idx))
     keep = data["adverse_event_severity"][casing_idx] != ""
     data["adverse_event_severity"][casing_idx[keep]] = casing_values[keep]
 
     frame = pd.DataFrame(data)
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
-    csv_path = RAW_DIR / "vaccine_trials_seed42.csv"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    csv_path = raw_dir / "vaccine_trials_seed42.csv"
     frame.to_csv(csv_path, index=False)
 
     age_values = pd.to_numeric(frame["age"], errors="coerce")
@@ -175,21 +178,25 @@ def generate():
     }
     manifest = {
         "seed": SEED,
-        "rows": N_ROWS,
+        "rows": n,
         "salt_scope": "synthetic data only; do not reuse for patient data",
         "hospital_country_map": dict(zip(HOSPITAL_IDS.tolist(), COUNTRIES.tolist())),
         "date_formats": DATE_FORMATS,
         "anomalies": observed,
         "columns": list(frame.columns),
     }
-    (RAW_DIR / "dataset_manifest.json").write_text(
+    (raw_dir / "dataset_manifest.json").write_text(
         json.dumps(manifest, indent=2), encoding="utf-8"
     )
-    (RAW_DIR / "checksums.sha256").write_text(
+    (raw_dir / "checksums.sha256").write_text(
         f"{observed['sha256']}  {csv_path.name}\n", encoding="utf-8"
     )
     print(json.dumps(observed, indent=2))
 
 
 if __name__ == "__main__":
-    generate()
+    parser = argparse.ArgumentParser(description="Generate synthetic vaccine trial CSV")
+    parser.add_argument("--rows", type=int, default=DEFAULT_ROWS)
+    parser.add_argument("--output-dir", default=None)
+    args = parser.parse_args()
+    generate(rows=args.rows, raw_dir=args.output_dir)
