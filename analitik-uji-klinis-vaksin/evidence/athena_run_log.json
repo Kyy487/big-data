@@ -1,0 +1,310 @@
+[
+  {
+    "statement": 1,
+    "query_id": "b9154386-c71f-4cf0-9c6a-63621f96ab3b",
+    "status": "SUCCEEDED",
+    "sql": "CREATE DATABASE IF NOT EXISTS vaccine_db",
+    "data_scanned_bytes": 0,
+    "engine_execution_ms": 285,
+    "total_execution_ms": 382
+  },
+  {
+    "statement": 2,
+    "query_id": "08741eb3-2fd8-44e6-a937-3cb417bf2121",
+    "status": "SUCCEEDED",
+    "sql": "CREATE EXTERNAL TABLE IF NOT EXISTS vaccine_db.trials_clean (\n  patient_pseudo_id string,\n  age int,\n  age_group string,\n  sex string,\n  vaccine_type string,\n  dose_number int,\n  trial_arm string,\n  vaccination_date date,\n  infected_post_vax int,\n  adverse_event_severity string,\n  lab_result double,\n  symptom string,\n  duration_days int,\n  clinical_notes string\n)\nPARTITIONED BY (country string, hospital_id string)\nSTORED AS PARQUET\nLOCATION 's3://ifb451-vaccine-analytics-syd/output/'",
+    "data_scanned_bytes": 0,
+    "engine_execution_ms": 294,
+    "total_execution_ms": 366
+  },
+  {
+    "statement": 3,
+    "query_id": "286985bb-7477-4957-8ca0-6cb80d6988f5",
+    "status": "SUCCEEDED",
+    "sql": "MSCK REPAIR TABLE vaccine_db.trials_clean",
+    "data_scanned_bytes": 0,
+    "engine_execution_ms": 3487,
+    "total_execution_ms": 3665,
+    "rows": [
+      {
+        "Partitions not in metastore:\ttrials_clean:country=France/hospital_id=H05\ttrials_clean:country=Germany/hospital_id=H03\ttrials_clean:country=Germany/hospital_id=H04\ttrials_clean:country=Indonesia/hospital_id=H01\ttrials_clean:country=Indonesia/hospital_id=H02\ttrials_clean:country=Japan/hospital_id=H06\ttrials_clean:country=Japan/hospital_id=H07\ttrials_clean:country=US/hospital_id=H08\ttrials_clean:country=US/hospital_id=H09": "Repair: Added partition to metastore trials_clean:country=France/hospital_id=H05"
+      },
+      {
+        "Partitions not in metastore:\ttrials_clean:country=France/hospital_id=H05\ttrials_clean:country=Germany/hospital_id=H03\ttrials_clean:country=Germany/hospital_id=H04\ttrials_clean:country=Indonesia/hospital_id=H01\ttrials_clean:country=Indonesia/hospital_id=H02\ttrials_clean:country=Japan/hospital_id=H06\ttrials_clean:country=Japan/hospital_id=H07\ttrials_clean:country=US/hospital_id=H08\ttrials_clean:country=US/hospital_id=H09": "Repair: Added partition to metastore trials_clean:country=Germany/hospital_id=H03"
+      },
+      {
+        "Partitions not in metastore:\ttrials_clean:country=France/hospital_id=H05\ttrials_clean:country=Germany/hospital_id=H03\ttrials_clean:country=Germany/hospital_id=H04\ttrials_clean:country=Indonesia/hospital_id=H01\ttrials_clean:country=Indonesia/hospital_id=H02\ttrials_clean:country=Japan/hospital_id=H06\ttrials_clean:country=Japan/hospital_id=H07\ttrials_clean:country=US/hospital_id=H08\ttrials_clean:country=US/hospital_id=H09": "Repair: Added partition to metastore trials_clean:country=Germany/hospital_id=H04"
+      },
+      {
+        "Partitions not in metastore:\ttrials_clean:country=France/hospital_id=H05\ttrials_clean:country=Germany/hospital_id=H03\ttrials_clean:country=Germany/hospital_id=H04\ttrials_clean:country=Indonesia/hospital_id=H01\ttrials_clean:country=Indonesia/hospital_id=H02\ttrials_clean:country=Japan/hospital_id=H06\ttrials_clean:country=Japan/hospital_id=H07\ttrials_clean:country=US/hospital_id=H08\ttrials_clean:country=US/hospital_id=H09": "Repair: Added partition to metastore trials_clean:country=Indonesia/hospital_id=H01"
+      },
+      {
+        "Partitions not in metastore:\ttrials_clean:country=France/hospital_id=H05\ttrials_clean:country=Germany/hospital_id=H03\ttrials_clean:country=Germany/hospital_id=H04\ttrials_clean:country=Indonesia/hospital_id=H01\ttrials_clean:country=Indonesia/hospital_id=H02\ttrials_clean:country=Japan/hospital_id=H06\ttrials_clean:country=Japan/hospital_id=H07\ttrials_clean:country=US/hospital_id=H08\ttrials_clean:country=US/hospital_id=H09": "Repair: Added partition to metastore trials_clean:country=Indonesia/hospital_id=H02"
+      },
+      {
+        "Partitions not in metastore:\ttrials_clean:country=France/hospital_id=H05\ttrials_clean:country=Germany/hospital_id=H03\ttrials_clean:country=Germany/hospital_id=H04\ttrials_clean:country=Indonesia/hospital_id=H01\ttrials_clean:country=Indonesia/hospital_id=H02\ttrials_clean:country=Japan/hospital_id=H06\ttrials_clean:country=Japan/hospital_id=H07\ttrials_clean:country=US/hospital_id=H08\ttrials_clean:country=US/hospital_id=H09": "Repair: Added partition to metastore trials_clean:country=Japan/hospital_id=H06"
+      },
+      {
+        "Partitions not in metastore:\ttrials_clean:country=France/hospital_id=H05\ttrials_clean:country=Germany/hospital_id=H03\ttrials_clean:country=Germany/hospital_id=H04\ttrials_clean:country=Indonesia/hospital_id=H01\ttrials_clean:country=Indonesia/hospital_id=H02\ttrials_clean:country=Japan/hospital_id=H06\ttrials_clean:country=Japan/hospital_id=H07\ttrials_clean:country=US/hospital_id=H08\ttrials_clean:country=US/hospital_id=H09": "Repair: Added partition to metastore trials_clean:country=Japan/hospital_id=H07"
+      },
+      {
+        "Partitions not in metastore:\ttrials_clean:country=France/hospital_id=H05\ttrials_clean:country=Germany/hospital_id=H03\ttrials_clean:country=Germany/hospital_id=H04\ttrials_clean:country=Indonesia/hospital_id=H01\ttrials_clean:country=Indonesia/hospital_id=H02\ttrials_clean:country=Japan/hospital_id=H06\ttrials_clean:country=Japan/hospital_id=H07\ttrials_clean:country=US/hospital_id=H08\ttrials_clean:country=US/hospital_id=H09": "Repair: Added partition to metastore trials_clean:country=US/hospital_id=H08"
+      },
+      {
+        "Partitions not in metastore:\ttrials_clean:country=France/hospital_id=H05\ttrials_clean:country=Germany/hospital_id=H03\ttrials_clean:country=Germany/hospital_id=H04\ttrials_clean:country=Indonesia/hospital_id=H01\ttrials_clean:country=Indonesia/hospital_id=H02\ttrials_clean:country=Japan/hospital_id=H06\ttrials_clean:country=Japan/hospital_id=H07\ttrials_clean:country=US/hospital_id=H08\ttrials_clean:country=US/hospital_id=H09": "Repair: Added partition to metastore trials_clean:country=US/hospital_id=H09"
+      }
+    ]
+  },
+  {
+    "statement": 4,
+    "query_id": "d9ca2370-6221-48b4-96e0-6c23e9698b44",
+    "status": "SUCCEEDED",
+    "sql": "SELECT country, hospital_id, COUNT(*) AS patient_count\nFROM vaccine_db.trials_clean\nGROUP BY country, hospital_id\nORDER BY country, hospital_id",
+    "data_scanned_bytes": 0,
+    "engine_execution_ms": 670,
+    "total_execution_ms": 826,
+    "rows": [
+      {
+        "country": "France",
+        "hospital_id": "H05",
+        "patient_count": "61210"
+      },
+      {
+        "country": "Germany",
+        "hospital_id": "H03",
+        "patient_count": "51754"
+      },
+      {
+        "country": "Germany",
+        "hospital_id": "H04",
+        "patient_count": "47266"
+      },
+      {
+        "country": "Indonesia",
+        "hospital_id": "H01",
+        "patient_count": "56734"
+      },
+      {
+        "country": "Indonesia",
+        "hospital_id": "H02",
+        "patient_count": "51917"
+      },
+      {
+        "country": "Japan",
+        "hospital_id": "H06",
+        "patient_count": "46955"
+      },
+      {
+        "country": "Japan",
+        "hospital_id": "H07",
+        "patient_count": "42059"
+      },
+      {
+        "country": "US",
+        "hospital_id": "H08",
+        "patient_count": "56435"
+      },
+      {
+        "country": "US",
+        "hospital_id": "H09",
+        "patient_count": "56272"
+      }
+    ]
+  },
+  {
+    "statement": 5,
+    "query_id": "a980c9f6-af34-41c8-a8b4-ae77ec6ea813",
+    "status": "SUCCEEDED",
+    "sql": "SELECT vaccine_type,\n       COUNT(*) AS n,\n       SUM(CAST(infected_post_vax AS DOUBLE)) AS infections,\n       AVG(CAST(infected_post_vax AS DOUBLE)) AS risk\nFROM vaccine_db.trials_clean\nGROUP BY vaccine_type\nORDER BY vaccine_type",
+    "data_scanned_bytes": 185915,
+    "engine_execution_ms": 900,
+    "total_execution_ms": 1033,
+    "rows": [
+      {
+        "vaccine_type": "Placebo",
+        "n": "93861",
+        "infections": "11593.0",
+        "risk": "0.12351242795197154"
+      },
+      {
+        "vaccine_type": "VAX-A",
+        "n": "188303",
+        "infections": "7538.0",
+        "risk": "0.04003122626830162"
+      },
+      {
+        "vaccine_type": "VAX-B",
+        "n": "188438",
+        "infections": "11498.0",
+        "risk": "0.061017416869208974"
+      }
+    ]
+  },
+  {
+    "statement": 6,
+    "query_id": "012eb6a9-6257-4aa9-91fd-bf7e10d80f03",
+    "status": "SUCCEEDED",
+    "sql": "SELECT vaccine_type,\n       age_group,\n       COUNT(*) AS n,\n       SUM(CASE WHEN adverse_event_severity = 'severe' THEN 1 ELSE 0 END) AS severe_events,\n       CAST(SUM(CASE WHEN adverse_event_severity = 'severe' THEN 1 ELSE 0 END) AS DOUBLE) / COUNT(*) AS severe_ratio\nFROM vaccine_db.trials_clean\nGROUP BY vaccine_type, age_group\nORDER BY vaccine_type, age_group",
+    "data_scanned_bytes": 370754,
+    "engine_execution_ms": 1147,
+    "total_execution_ms": 1333,
+    "rows": [
+      {
+        "vaccine_type": "Placebo",
+        "age_group": "18-29",
+        "n": "17995",
+        "severe_events": "405",
+        "severe_ratio": "0.0225062517365935"
+      },
+      {
+        "vaccine_type": "Placebo",
+        "age_group": "30-44",
+        "n": "22260",
+        "severe_events": "510",
+        "severe_ratio": "0.022911051212938006"
+      },
+      {
+        "vaccine_type": "Placebo",
+        "age_group": "45-59",
+        "n": "22410",
+        "severe_events": "506",
+        "severe_ratio": "0.02257920571173583"
+      },
+      {
+        "vaccine_type": "Placebo",
+        "age_group": "60+",
+        "n": "31196",
+        "severe_events": "711",
+        "severe_ratio": "0.0227913835107065"
+      },
+      {
+        "vaccine_type": "VAX-A",
+        "age_group": "18-29",
+        "n": "36189",
+        "severe_events": "1051",
+        "severe_ratio": "0.029041974080521706"
+      },
+      {
+        "vaccine_type": "VAX-A",
+        "age_group": "30-44",
+        "n": "44441",
+        "severe_events": "1208",
+        "severe_ratio": "0.02718210661326253"
+      },
+      {
+        "vaccine_type": "VAX-A",
+        "age_group": "45-59",
+        "n": "45100",
+        "severe_events": "1196",
+        "severe_ratio": "0.026518847006651886"
+      },
+      {
+        "vaccine_type": "VAX-A",
+        "age_group": "60+",
+        "n": "62573",
+        "severe_events": "1680",
+        "severe_ratio": "0.026848640787560128"
+      },
+      {
+        "vaccine_type": "VAX-B",
+        "age_group": "18-29",
+        "n": "35790",
+        "severe_events": "934",
+        "severe_ratio": "0.026096675048896338"
+      },
+      {
+        "vaccine_type": "VAX-B",
+        "age_group": "30-44",
+        "n": "44883",
+        "severe_events": "1200",
+        "severe_ratio": "0.02673618073658178"
+      },
+      {
+        "vaccine_type": "VAX-B",
+        "age_group": "45-59",
+        "n": "45268",
+        "severe_events": "1244",
+        "severe_ratio": "0.027480781125740036"
+      },
+      {
+        "vaccine_type": "VAX-B",
+        "age_group": "60+",
+        "n": "62497",
+        "severe_events": "1666",
+        "severe_ratio": "0.02665727954941837"
+      }
+    ]
+  },
+  {
+    "statement": 7,
+    "query_id": "9e16df26-c13f-4e4c-8574-cfd51742791d",
+    "status": "SUCCEEDED",
+    "sql": "SELECT trial_arm,\n       COUNT(*) AS n,\n       AVG(lab_result) AS avg_lab_result\nFROM vaccine_db.trials_clean\nGROUP BY trial_arm\nORDER BY trial_arm",
+    "data_scanned_bytes": 2463595,
+    "engine_execution_ms": 732,
+    "total_execution_ms": 880,
+    "rows": [
+      {
+        "trial_arm": "placebo",
+        "n": "93861",
+        "avg_lab_result": "20.12105165115623"
+      },
+      {
+        "trial_arm": "vaccine",
+        "n": "376741",
+        "avg_lab_result": "44.982376990415396"
+      }
+    ]
+  },
+  {
+    "statement": 8,
+    "query_id": "df521af2-f1e9-4720-b77d-50ac1643a382",
+    "status": "SUCCEEDED",
+    "sql": "SELECT hospital_id,\n       country,\n       COUNT(*) AS n,\n       SUM(CASE WHEN adverse_event_severity = 'severe' THEN 1 ELSE 0 END) AS severe_events,\n       CAST(SUM(CASE WHEN adverse_event_severity = 'severe' THEN 1 ELSE 0 END) AS DOUBLE) / COUNT(*) AS severe_ratio\nFROM vaccine_db.trials_clean\nGROUP BY hospital_id, country\nHAVING COUNT(*) >= 1000\nORDER BY severe_ratio DESC\nLIMIT 3",
+    "data_scanned_bytes": 120997,
+    "engine_execution_ms": 731,
+    "total_execution_ms": 887,
+    "rows": [
+      {
+        "hospital_id": "H07",
+        "country": "Japan",
+        "n": "42059",
+        "severe_events": "1143",
+        "severe_ratio": "0.02717610975058846"
+      },
+      {
+        "hospital_id": "H02",
+        "country": "Indonesia",
+        "n": "51917",
+        "severe_events": "1375",
+        "severe_ratio": "0.026484581158387425"
+      },
+      {
+        "hospital_id": "H09",
+        "country": "US",
+        "n": "56272",
+        "severe_events": "1484",
+        "severe_ratio": "0.026371907876030706"
+      }
+    ]
+  },
+  {
+    "statement": 9,
+    "query_id": "d2be680d-e1b5-41d2-9b63-bc59331bdfdb",
+    "status": "SUCCEEDED",
+    "sql": "WITH risks AS (\n  SELECT vaccine_type, AVG(CAST(infected_post_vax AS DOUBLE)) AS risk\n  FROM vaccine_db.trials_clean\n  GROUP BY vaccine_type\n)\nSELECT v.vaccine_type,\n       (1 - v.risk / p.risk) * 100 AS ve_percent\nFROM risks v\nCROSS JOIN risks p\nWHERE p.vaccine_type = 'Placebo'\n  AND v.vaccine_type <> 'Placebo'\nORDER BY v.vaccine_type",
+    "data_scanned_bytes": 378620,
+    "engine_execution_ms": 814,
+    "total_execution_ms": 965,
+    "rows": [
+      {
+        "vaccine_type": "VAX-A",
+        "ve_percent": "67.58931313060417"
+      },
+      {
+        "vaccine_type": "VAX-B",
+        "ve_percent": "50.598156087631985"
+      }
+    ]
+  }
+]

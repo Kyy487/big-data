@@ -50,15 +50,66 @@
     "transform_seconds": 12.45,
     "parquet_write_seconds": 7.55,
     "query_seconds": {
+      "Q1": 0.67,
+      "Q2": 0.9,
+      "Q3": 1.147,
+      "Q4": 0.732,
+      "Q5": 0.731
+    },
+    "total_pipeline_seconds": 60.76,
+    "throughput_rows_per_second": 8229.1,
+    "note": "Waktu kueri dari Athena; waktu Spark lokal ada di spark_query_seconds.",
+    "spark_query_seconds": {
       "Q1": 1.259,
       "Q2": 0.988,
       "Q3": 1.305,
       "Q4": 0.54,
       "Q5": 0.783
     },
-    "total_pipeline_seconds": 60.76,
-    "throughput_rows_per_second": 8229.1,
-    "note": "Athena execution time and Data scanned must be captured from the AWS console."
+    "athena": [
+      {
+        "statement": 4,
+        "query_id": "d9ca2370-6221-48b4-96e0-6c23e9698b44",
+        "data_scanned_bytes": 0,
+        "engine_execution_ms": 670,
+        "total_execution_ms": 826
+      },
+      {
+        "statement": 5,
+        "query_id": "a980c9f6-af34-41c8-a8b4-ae77ec6ea813",
+        "data_scanned_bytes": 185915,
+        "engine_execution_ms": 900,
+        "total_execution_ms": 1033
+      },
+      {
+        "statement": 6,
+        "query_id": "012eb6a9-6257-4aa9-91fd-bf7e10d80f03",
+        "data_scanned_bytes": 370754,
+        "engine_execution_ms": 1147,
+        "total_execution_ms": 1333
+      },
+      {
+        "statement": 7,
+        "query_id": "9e16df26-c13f-4e4c-8574-cfd51742791d",
+        "data_scanned_bytes": 2463595,
+        "engine_execution_ms": 732,
+        "total_execution_ms": 880
+      },
+      {
+        "statement": 8,
+        "query_id": "df521af2-f1e9-4720-b77d-50ac1643a382",
+        "data_scanned_bytes": 120997,
+        "engine_execution_ms": 731,
+        "total_execution_ms": 887
+      },
+      {
+        "statement": 9,
+        "query_id": "d2be680d-e1b5-41d2-9b63-bc59331bdfdb",
+        "data_scanned_bytes": 378620,
+        "engine_execution_ms": 814,
+        "total_execution_ms": 965
+      }
+    ]
   },
   "variety": {
     "schemas": {
@@ -372,7 +423,7 @@
       {
         "trial_arm": "placebo",
         "n": "93861",
-        "avg_lab_result": "20.12105165115624"
+        "avg_lab_result": "20.12105165115623"
       },
       {
         "trial_arm": "vaccine",
@@ -403,5 +454,9 @@
         "severe_ratio": "0.026371907876030706"
       }
     ]
-  }
+  },
+  "athenaRefreshedAtUtc": "2026-11-29T15:25:22.513692+00:00",
+  "athenaRegion": "ap-southeast-2",
+  "athenaBucket": "ifb451-vaccine-analytics-syd",
+  "athenaSource": "evidence/athena_run_log.json"
 }
